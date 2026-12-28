@@ -63,6 +63,26 @@ must be total and fail closed. The first kernel compiles through C; when the
 ATS2 halo interface to Zig is ready, that interface is swapped in behind the
 same kernel boundary, so the derivation and checking logic does not change.
 
+=== Auto-bumping
+
+Grouped, event-driven, Actions-cost-aware: a registry or reusable
+workflow change derives new locks immediately, repositories sharing a
+lock delta are batched, a cheap local gate runs before CI, a canary
+repository goes first, and clean-through merges only live-verified
+green bumps. Dependabot discovers external updates; Blocksmith owns
+internal pins, transitive reusable-workflow pins, permissions, and
+trope roles.
+
+=== Secret lockdown
+
+Companion design: push protection, instant detection, automatic
+revoke/rotate through provider APIs, merge/release freeze, artifact
+quarantine, estate search, and a deed receipt. Human approval is
+reserved for false positives, service-breaking revocation, history
+rewriting, external notification, and unfreezing. Squabbler classifies
+the resulting CI/CD state so a security hold is never mistaken for
+ordinary red checks.
+
 === Status
 
 Early. This repository was created on 28/12/2026 to hold Blocksmith. The
