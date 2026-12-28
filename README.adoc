@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: CC-BY-SA-4.0
 // Copyright (c) Jonathan D.A. Jewell <j.d.a.jewell@open.ac.uk>
 // SPDX-FileCopyrightText: 2024-2026 Jonathan D.A. Jewell (hyperpolymath)
-= {{PROJECT_NAME}}
+= Blocksmith
 :toc:
 :toc-placement: preamble
 
@@ -12,36 +12,66 @@ image:https://img.shields.io/badge/Provenance-Quantum--Safe-blueviolet[Quantum-S
 
 // ── Standard & quality gates ────────────────────────────────────────────────
 image:https://img.shields.io/badge/RSR-Rhodium_Standard-9C27B0[Rhodium Standard Repository,link="https://github.com/hyperpolymath/rhodium-standard-repositories"]
-image:https://img.shields.io/endpoint?url=https://{{OWNER}}.github.io/{{REPO}}/badges/k9.json[K9 conformance,link="https://github.com/{{OWNER}}/{{REPO}}/actions/workflows/dogfood-gate.yml"]
-image:https://www.bestpractices.dev/projects/{{OPENSSF_BP_ID}}/badge[OpenSSF Best Practices,link="https://www.bestpractices.dev/projects/{{OPENSSF_BP_ID}}"]
-image:https://api.scorecard.dev/projects/github.com/{{OWNER}}/{{REPO}}/badge[OpenSSF Scorecard,link="https://scorecard.dev/viewer/?uri=github.com/{{OWNER}}/{{REPO}}"]
-image:https://sonarcloud.io/api/project_badges/measure?project={{OWNER}}_{{REPO}}&metric=alert_status[SonarQube Quality Gate,link="https://sonarcloud.io/summary/new_code?id={{OWNER}}_{{REPO}}"]
-image:https://archive.softwareheritage.org/badge/origin/https://{{FORGE}}/{{OWNER}}/{{REPO}}/[Archived in Software Heritage,link="https://archive.softwareheritage.org/browse/origin/?origin_url=https://{{FORGE}}/{{OWNER}}/{{REPO}}"]
+image:https://img.shields.io/endpoint?url=https://metadatastician.github.io/blocksmith/badges/k9.json[K9 conformance,link="https://github.com/metadatastician/blocksmith/actions/workflows/dogfood-gate.yml"]
+image:https://api.scorecard.dev/projects/github.com/metadatastician/blocksmith/badge[OpenSSF Scorecard,link="https://scorecard.dev/viewer/?uri=github.com/metadatastician/blocksmith"]
+image:https://sonarcloud.io/api/project_badges/measure?project=metadatastician_blocksmith&metric=alert_status[SonarQube Quality Gate,link="https://sonarcloud.io/summary/new_code?id=metadatastician_blocksmith"]
+image:https://archive.softwareheritage.org/badge/origin/https://github.com/metadatastician/blocksmith/[Archived in Software Heritage,link="https://archive.softwareheritage.org/browse/origin/?origin_url=https://github.com/metadatastician/blocksmith"]
 
 // ── Provenance & ecosystem ──────────────────────────────────────────────────
 image:https://img.shields.io/badge/Idris-Inside-5E5086?logo=idris&logoColor=white[Idris Inside,link="https://github.com/hyperpolymath/proven"]
 image:https://img.shields.io/badge/Zig-Zero--overhead-F7A41D?logo=zig&logoColor=black[Zig Zero-overhead FFI,link="https://github.com/hyperpolymath/typed-wasm"]
-image:https://api.thegreenwebfoundation.org/greencheckimage/{{FORGE}}[Green Web,link="https://www.thegreenwebfoundation.org/green-web-check/?url={{FORGE}}"]
+image:https://api.thegreenwebfoundation.org/greencheckimage/github.com[Green Web,link="https://www.thegreenwebfoundation.org/green-web-check/?url=github.com"]
 
-{{PROJECT_DESCRIPTION}}
+Blocksmith gets rid of blocks: it derives GitHub Actions lockfiles from a
+canonical registry instead of hand-maintaining pins, so an invalid or stale
+pin cannot silently kill a job before its code runs.
 
-[IMPORTANT]
-====
-*This file is a template.* You are reading `README.adoc` from the *RSR template repo*
-(or a freshly-cloned copy of it). Run `just repo-init` to replace every `{{PLACEHOLDER}}`
-token with your project's details, then delete this admonition. Until you do, the
-`{{...}}` markers below are intentional placeholders, not content.
-====
 
 == What this is
 
-A new repository scaffolded from the *Rhodium Standard Repository (RSR)* template:
-a batteries-included starting point that ships with CI/CD, machine-readable project
-metadata, an AI-agent gatekeeper protocol, a formally-typed ABI/FFI seam
-(Idris2 + Zig), container and reproducible-build scaffolding, and governance
-infrastructure — all wired and passing the RSR validators on day one.
+Blocksmith is a derived lock generator for GitHub Actions. The lock is never
+hand-maintained: it is derived, checked, and receipted.
 
-Replace this section with a description of *your* project once initialised.
+. A canonical registry lists allowed actions, owners, versions, permissions,
+  and the purpose (trope) each action serves.
+. The generator walks reusable workflows transitively, resolves full commit
+  SHAs, and detects cycles and conflicts.
+. The generated lock carries exact pins, a content hash, and provenance.
+. A signed receipt (deed) records the inputs, generator version, and output
+  hash.
+. A local checker re-derives the lock before CI and fails closed on drift,
+  widened permissions, unknown actions, or the right pin in the wrong role
+  (for example, a secret-scan action silently becoming a publisher).
+. Every repository consumes the same derivation: update the registry once,
+  regenerate everywhere.
+
+=== Type, security, and trope safety
+
+* *Type safety* - the registry is typed: a SHA, a version, and a permission
+  are distinct types, not string soup. The generator is total and
+  deterministic.
+* *Security safety* - least permissions, allowlisted owners, a signed
+  receipt, and fail-closed behaviour on unknown or widened entries.
+* *Trope-particularity safety* - each action carries its purpose and context;
+  the checker rejects a correct pin used in the wrong role.
+
+=== ATS2 kernel
+
+The core is an ATS2 kernel: actual code, not only a design. ATS2 dependent
+types, termination metrics, and linear resources suit a checker core that
+must be total and fail closed. The first kernel compiles through C; when the
+ATS2 halo interface to Zig is ready, that interface is swapped in behind the
+same kernel boundary, so the derivation and checking logic does not change.
+
+=== Status
+
+Early. This repository was created on 28/12/2026 to hold Blocksmith. The
+design above is agreed; the ATS2 kernel is the first bounded build. Nothing
+here yet claims a working generator, a proven checker, or estate-wide
+adoption: those claims arrive with compiling code, fixtures, and receipts.
+The rest of the tree is still the RSR template scaffold (including remaining
+placeholder tokens outside this README) until initialisation and the kernel
+land.
 
 == Quick start
 
