@@ -125,8 +125,8 @@
   (ecosystem
     :project "blocksmith"
     :ecosystem "metadatastician"
-    :position-type "UNASSIGNED"
-    :purpose "UNASSIGNED"
+    :position-type "build-tooling"
+    :purpose "Derived GitHub Actions lockfile generator: canonical registry, transitive derivation, fail-closed checker, signed deed receipt. ATS2 core via C first, halo/Zig later, compile unproven."
     :not ()
     :pipeline-position "UNASSIGNED"
     :chain "UNASSIGNED"
