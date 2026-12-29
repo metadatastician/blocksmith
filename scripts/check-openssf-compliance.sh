@@ -67,7 +67,7 @@ else
 fi
 
 # The repo deed: identity and status. Project state is the (status …) clause of
-# <repo>_chora.deed (rsr-template-repo#209); .a2ml is retired and never required.
+# <repo>_chora.deed (blocksmith#209); .a2ml is retired and never required.
 if [ ! -d .machine_readable ]; then
   fail ".machine_readable/ directory is required"
 fi

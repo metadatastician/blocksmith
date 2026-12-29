@@ -2,7 +2,7 @@
 // Copyright (c) Jonathan D.A. Jewell <j.d.a.jewell@open.ac.uk>
 = Architecture Decision Record: 0003-forge-and-sustain-lifecycle
 
-NOTE: Superseded in part (2026-10-06, rsr-template-repo#209): the `.a2ml` files named below no longer exist; their facts are clauses of the repo deed (`*_chora.deed`). `just repo-init` writes the `(rsr-profile)`, `(variant)` and `(provenance)` clauses into a minted child's deed, and an archetype is `archetypes/<name>/<name>_praxis.deed`.
+NOTE: Superseded in part (2026-10-06, blocksmith#209): the `.a2ml` files named below no longer exist; their facts are clauses of the repo deed (`*_chora.deed`). `just repo-init` writes the `(rsr-profile)`, `(variant)` and `(provenance)` clauses into a minted child's deed, and an archetype is `archetypes/<name>/<name>_praxis.deed`.
 
 == 3. One lifecycle, one contract: Forge (mint → provision → configure → harness) and Sustain (corrective / adaptive / perfective / preventive)
 
@@ -25,7 +25,7 @@ has produced a measured incident:
   records **no provenance**. A minted repo does not know which template
   commit it came from, so template improvements cannot be propagated and
   drift cannot be detected. The external audit
-  (rsr-template-repo-experiment, 05-ZIGZAG §2.2) named this the single
+  (blocksmith-experiment, 05-ZIGZAG §2.2) named this the single
   highest-leverage gap: Copier/Cruft solved it with an answer-file +
   `update` + `check`; the estate hand-simulates it as recurring
   standardisation-PR campaigns.
@@ -53,7 +53,7 @@ criteria in SCAFFOLD-LIFECYCLE.adoc:
    sufficient — a self-name pass must rewrite it everywhere it denotes
    *this* repo, while leaving every line that names the parent *as* a
    parent untouched. A minted repo that still declares
-   `sonar.projectKey=…_rsr-template-repo` has not been minted; it has been
+   `sonar.projectKey=…_blocksmith` has not been minted; it has been
    copied.
 2. **Provision** — the recorded `BUILD_CMD`/`TEST_CMD` actually run
    (echoed advice is not provisioning).

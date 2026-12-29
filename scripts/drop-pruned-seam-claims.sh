@@ -65,7 +65,7 @@ done
 
 # Pages that only MENTION the seam in passing (reworded or trimmed at exact sites).
 sites+=(
-    "docs/onboarding/llm-warmup-user.adoc${T}rep${T}1${T}^\\(\`rsr-template-repo_chora\\.deed\`\\), a typed ABI/FFI seam \\(Idris2 over Zig\\), Guix and\$${T}^\\(\`rsr-template-repo_chora\\.deed\`\\), a typed ABI/FFI seam \\(Idris2 over Zig\\), Guix and\$${T}(\`rsr-template-repo_chora.deed\`), Guix and"
+    "docs/onboarding/llm-warmup-user.adoc${T}rep${T}1${T}^\\(\`blocksmith_chora\\.deed\`\\), a typed ABI/FFI seam \\(Idris2 over Zig\\), Guix and\$${T}^\\(\`blocksmith_chora\\.deed\`\\), a typed ABI/FFI seam \\(Idris2 over Zig\\), Guix and\$${T}(\`blocksmith_chora.deed\`), Guix and"
     "docs/onboarding/llm-warmup-dev.adoc${T}delb${T}1${T}^The template's own code is the ABI/FFI seam that every minted repo inherits:\$${T}^\\* \`src/interface/generated/\`: C headers generated from the ABI\\.\$${T}"
     "docs/onboarding/llm-warmup-dev.adoc${T}rep${T}1${T}^Everything else is scaffolding: \`\\.machine_readable/\` \\(descriptiles, contractiles,\$${T}^Everything else is scaffolding: \`\\.machine_readable/\` \\(descriptiles, contractiles,\$${T}The scaffolding is \`.machine_readable/\` (descriptiles, contractiles,"
     "docs/onboarding/llm-warmup-dev.adoc${T}rep${T}1${T}^The golden path is \`just test && just quality\`\\. In the template itself \`test\` and\$${T}^deliberate\\. Test a change to the FFI in a scratch copy after \`repo-init\`\\.\$${T}The golden path is \`just test && just quality\`."

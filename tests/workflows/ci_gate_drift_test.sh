@@ -116,14 +116,14 @@ else
 fi
 
 deed="$(bash "$repo/scripts/deed-field.sh" --find "$repo")"
-slug="hyperpolymath/rsr-template-repo"
+slug="metadatastician/blocksmith"
 export CI_GATE_REPOSITORY="$slug" CI_GATE_ROOT="$repo"
 export CI_GATE_WORKFLOW="$work/ok.yml"   # the pin is not under test below
 run() { env CI_GATE_DEED="$deed" CI_GATE_PROFILE_FILE="$work/profile.json" bash "$script" "$@"; }
 
 echo "== emit"
-expect_rc "emit writes the profile derived from the deed" 0 "$work/e1" bash "$script" emit --out "$work/build/ci-gate-profile/hyperpolymath/rsr-template-repo.json"
-emitted="$work/build/ci-gate-profile/hyperpolymath/rsr-template-repo.json"
+expect_rc "emit writes the profile derived from the deed" 0 "$work/e1" bash "$script" emit --out "$work/build/ci-gate-profile/metadatastician/blocksmith.json"
+emitted="$work/build/ci-gate-profile/metadatastician/blocksmith.json"
 if [ -f "$emitted" ] && pass "  the file is at the requested path, parent directories made"; then :; else bad "  no file at $emitted"; fi
 n_deed="$(grep -c '^    (check :job' "$deed")"
 n_json="$(jq '.checks | length' "$emitted" 2>/dev/null || echo -1)"
@@ -133,7 +133,7 @@ else
     bad "  deed has $n_deed (check …), file has $n_json"
 fi
 if jq -cS . "$emitted" | cmp -s - "$emitted" && pass "  the file is JCS (compact, sorted, one final newline)"; then :; else bad "  the file is not JCS"; fi
-has "$work/e1" "bash scripts/validate-ci-gate-profile.sh profiles/ci-gate/hyperpolymath/rsr-template-repo.json hyperpolymath/rsr-template-repo" "  the submission steps name the suite validator"
+has "$work/e1" "bash scripts/validate-ci-gate-profile.sh profiles/ci-gate/metadatastician/blocksmith.json metadatastician/blocksmith" "  the submission steps name the suite validator"
 has "$work/e1" "CI / gate FAILS CLOSED" "  the steps say CI / gate fails closed until the profile exists"
 expect_rc "emit with no --out" 2 "$work/e2" bash "$script" emit
 awk '$0 == "  (ci-gate" { skip = 1 } skip { if ($0 ~ /\)\)$/) skip = 0; next } { print }' "$deed" > "$work/noclause.deed"

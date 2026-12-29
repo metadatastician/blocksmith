@@ -128,7 +128,7 @@ commands to paste):
 
 [source,text]
 ----
-Create a new repository from https://github.com/hyperpolymath/rsr-template-repo
+Create a new repository from https://github.com/metadatastician/blocksmith
 ----
 
 The URL is the key: it leads the assistant to
@@ -137,7 +137,7 @@ complete step-by-step recipe. The assistant checks your system, installs the
 prerequisites, instantiates the template with `just repo-init`, and verifies the
 result with `just doctor`.
 
-* "Set up rsr-template-repo so I can work on the template itself — https://github.com/hyperpolymath/rsr-template-repo"
+* "Set up blocksmith so I can work on the template itself — https://github.com/metadatastician/blocksmith"
 * `./launcher.sh --ai-setup` (or `just ai-setup`) prints the line and the guide path.
 
 === What you will be asked
@@ -151,7 +151,7 @@ result with `just doctor`.
 
 [IMPORTANT]
 ====
-Setting up rsr-template-repo clones this repository and installs its developer
+Setting up blocksmith clones this repository and installs its developer
 tools per-user with mise (no administrator rights, nothing sent anywhere).
 `just repo-init` rewrites files only inside the new checkout; it creates no
 remote repository and pushes nothing until you do.
@@ -178,7 +178,7 @@ maintainers can brief an AI with `just ai-warmup dev` / `just ai-warmup maintain
 * *Machine-readable metadata* (`.machine_readable/descriptiles/`) — `STATE`, `META`,
   `ECOSYSTEM`, `PLAYBOOK`, `AGENTIC`, `NEUROSYM`, `CLADE`, and `anchors/ANCHOR`,
   in deed, so tools and agents can read the project's state and boundaries.
-* *AI gatekeeper protocol* — `rsr-template-repo_chora.deed` (the repo deed) is the
+* *AI gatekeeper protocol* — `blocksmith_chora.deed` (the repo deed) is the
   universal entry point that tells an AI agent how to work in this repo before it
   touches anything; it carries the AI allocation policy and the ply directory tree.
 * *Typed ABI/FFI seam* — `src/interface/Abi/` (Idris2 type + layout proofs) over
@@ -252,7 +252,6 @@ The short version:
 * link:docs/AFFIRMATION.adoc[AFFIRMATION] — the dated, signed honesty snapshot of the repo's true state.
 * link:docs/AUDIT.adoc[AUDIT] — the release audit gate.
 * link:docs/AI_INSTALLATION_GUIDE.adoc[AI installation guide] — for agents instantiating this template.
-* link:.machine_readable/ai/PLACEHOLDERS.adoc[PLACEHOLDERS] — the full placeholder reference.
 
 == Licence
 

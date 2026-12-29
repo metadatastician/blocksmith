@@ -9,7 +9,7 @@ diff --git a/1-formats/deed/spec/abnf/clauses/praxis.abnf b/1-formats/deed/spec/
 +; DEED profile: the fields of a praxis-deed (<repo>_praxis.deed), v1.0.0 — DRAFT
 +; Prose: 3-practice/provisioning/PROVISIONING-STANDARD.adoc ("this repo's facts: archetype,
 +; languages, verb overrides, system deps, ports, config"). Template of record:
-+; .machine_readable/descriptiles/provisioning_praxis.deed in rsr-template-repo.
++; .machine_readable/descriptiles/provisioning_praxis.deed in blocksmith.
 +;
 +; A PROFILE, not a new grammar. Every member below is also a `field` or `clause` of
 +; deed.abnf, so a praxis deed passes deed_lint unchanged; this profile narrows what a

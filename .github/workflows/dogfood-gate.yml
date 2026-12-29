@@ -606,7 +606,7 @@ jobs:
           persist-credentials: false
       # OTP 28.x (28.1 to 28.5.0.8) crashes this step with SIGSEGV in
       # sweep_off_heap, called from the JIT's bs_init_bits, on trees whose
-      # workflow content trips it (rsr-template-repo#333). OTP 27.3.4.19 miscompiles
+      # workflow content trips it (blocksmith#333). OTP 27.3.4.19 miscompiles
       # Hypatia too; 27.3.4.21 disables the compiler pass at fault (OTP-20589,
       # CVE-2026-133560). Do not go below 27.3.4.21, or move to 28.x until a
       # pinned 28.x build scores the #333 trees (af8665c, a55669e, 6ad5378)

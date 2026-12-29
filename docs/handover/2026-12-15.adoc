@@ -2,7 +2,7 @@
 // Copyright (c) Jonathan D.A. Jewell <j.d.a.jewell@open.ac.uk>
 = Handover, 2026-12-15: template work of 7 and 8 December
 
-What this is: a hand-over of the rsr-template-repo work merged on 7 and 8 December 2026, written on 15 December from the merged pull requests and the CI runs named below. It states only what those receipts show. Where a statement rests on someone's report and not on a receipt, it says so.
+What this is: a hand-over of the blocksmith work merged on 7 and 8 December 2026, written on 15 December from the merged pull requests and the CI runs named below. It states only what those receipts show. Where a statement rests on someone's report and not on a receipt, it says so.
 
 Written from `main` at `8f27b14` (the owner has merged #565 to #572 since; those are not covered here). It does not touch `LICENSE*`, the owner's `preserved/` changes, or the open pull requests #573, #574 and #575.
 
