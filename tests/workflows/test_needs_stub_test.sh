@@ -24,7 +24,7 @@ FAILS=0; CASES=0
 ok()  { CASES=$((CASES+1)); echo "  PASS  $1"; }
 bad() { CASES=$((CASES+1)); FAILS=$((FAILS+1)); echo "  FAIL  $1" >&2; }
 # claims: a CRG grade, a completed item, a status mark, a table row, a module list, the template's name
-CLAIM_RE='CRG|ACHIEVED|\[x\]|✅|PASSING|^\|[^=]|Source modules|rsr-template-repo'
+CLAIM_RE='CRG|ACHIEVED|\[x\]|✅|PASSING|^\|[^=]|Source modules|blocksmith'
 WORK="$(mktemp -d)"; trap 'rm -rf -- "$WORK"' EXIT
 
 # 1. the detector is not vacuous: it fires on the template's own inventory
@@ -37,8 +37,8 @@ if ! grep -Eq "$CLAIM_RE" "$TN_IN"; then ok "the stub holds no claim line"; else
 if grep -Eq "$CLAIM_RE" "$WORK/claiming.adoc"; then ok "control: a stub that claims a CRG grade is caught"; else bad "control: a claiming stub was not caught"; fi
 # 4. it renders: the only brace token is the project name, and it becomes the child's title
 tokens="$(grep -o '{{[A-Za-z_]*}}' "$TN_IN" | sort -u | tr '\n' ' ')"
-if [ "$tokens" = '{{PROJECT_NAME}} ' ]; then ok "the stub uses only {{PROJECT_NAME}}"; else bad "unexpected brace tokens in the stub: $tokens"; fi
-sed 's/{{PROJECT_NAME}}/MintCheck/g' "$TN_IN" > "$WORK/rendered.adoc"
+if [ "$tokens" = 'Blocksmith ' ]; then ok "the stub uses only Blocksmith"; else bad "unexpected brace tokens in the stub: $tokens"; fi
+sed 's/Blocksmith/MintCheck/g' "$TN_IN" > "$WORK/rendered.adoc"
 if grep -qxF '= MintCheck TEST-NEEDS' "$WORK/rendered.adoc" && ! grep -q '{{' "$WORK/rendered.adoc"; then ok "rendered, the title is the child's name and no token is left"
 else bad "the rendered stub is wrong"; fi
 if sed -n 1p "$TN_IN" | grep -q '^// SPDX-License-Identifier: ' && sed -n 1p "$TN_IN" | cmp -s - <(sed -n 1p "$TEMPLATE_DOC"); then ok "the stub carries the same SPDX header line as the document it replaces (no licence is changed)"

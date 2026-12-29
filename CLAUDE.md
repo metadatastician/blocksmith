@@ -116,12 +116,12 @@ and FRG letters, and ECHIDNA's `TrustLevel`, are different schemes.
 
 ---
 
-# This repo: `rsr-template-repo`
+# This repo: `blocksmith`
 
-- **Identity** — chora id `#uuid"8e515699-3fb9-8785-8883-ef2a100c2e02"`; clade: rm (placement); born 2026-03-16; forge `hyperpolymath/rsr-template-repo`.
+- **Identity** — chora id `#uuid"8e515699-3fb9-8785-8883-ef2a100c2e02"`; clade: rm (placement); born 2026-03-16; forge `metadatastician/blocksmith`.
 - **IS** — Canonical RSR-compliant repository template: scaffolding (CI/CD, AI manifests, ABI/FFI standards, container ecosystem, governance) that new hyperpolymath projects are instantiated from.
 - **IS-NOT** — a project in its own right · Scaffoldia (the full-featured repo designer) · standards (the canon source this template operationalises)
-- **Where it sits** — pipeline position **foundation**; chain `standards → rsr-template-repo → (every estate repo)`; coordination = `standards`.
+- **Where it sits** — pipeline position **foundation**; chain `standards → blocksmith → (every estate repo)`; coordination = `standards`.
 - **Constraints here** (AGENTIC) — fail-closed; evidence-per-step; no-silent-skip; rerun-after-fix; release-claim-requires-hard-pass. Never: banned langs (above), secrets, state files in repo root, AGPL. Details: the deed's `(bot-directives (methodology) (coverage) (debt))` clauses.
 - **Golden path** (ANCHOR) — `just test && just quality` → Core tests pass; Quality gates pass; No unresolved critical security findings.
 - **Anchor override** (ANCHOR) — This repo's anchor forbids: Node.js, npm. The anchor overrides the estate policy above.
@@ -182,7 +182,7 @@ never written, and a `#u7` literal is illegal.
 - Grammars: `standards/1-formats/deed/spec/abnf/deed.abnf` (authoritative
   over the deed README, D308) and `standards/1-formats/k9/` for k9.
 - Descriptiles (anchor, meta, state, ecosystem, agentic, neurosym, playbook)
-  are clauses of `rsr-template-repo_chora.deed` (D312).
+  are clauses of `blocksmith_chora.deed` (D312).
 - Contractiles (intend, must, trust, adjust, bust, dust) are k9 contracts in
   `.machine_readable/contractiles/<verb>/`. The deed attests to them
   (`:contractiles_required`, and a `(contractiles …)` clause per D312).

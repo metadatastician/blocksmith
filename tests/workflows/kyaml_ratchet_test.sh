@@ -26,7 +26,7 @@ indices=$(yq -o json -I 0 '.jobs.estate-rules-core.steps | to_entries | [.[] | s
 [[ "$indices" = "[\"$install_name\",\"$gate_name\"]" ]] || fail 'formatter installation must precede the ratchet'
 
 # The commit the step name cites must be the commit the download URL pins, so
-# a pin bump cannot leave a stale label behind (rsr-template-repo#425).
+# a pin bump cannot leave a stale label behind (blocksmith#425).
 label_matches_pin() { # $1 step name, $2 step run script
     local label url
     label=$(sed -nE 's/.*\(standards ([0-9a-f]{7,40})\)$/\1/p' <<<"$1")

@@ -248,7 +248,7 @@ echo "── mint: rust-cli, julia-library ──"
 if mint rust rust-cli; then ok "just repo-init rust-cli completes"; else bad "rust-cli mint failed"; tail -15 "$work/rust.mint.log" >&2; exit 1; fi
 if mint julia julia-library; then ok "just repo-init julia-library completes"; else bad "julia-library mint failed"; tail -15 "$work/julia.mint.log" >&2; exit 1; fi
 tn=docs/status/TEST-NEEDS.adoc
-claim_re='CRG|ACHIEVED|\[x\]|✅|PASSING|^\|[^=]|Source modules|rsr-template-repo'
+claim_re='CRG|ACHIEVED|\[x\]|✅|PASSING|^\|[^=]|Source modules|blocksmith'
 yes "control: the claim detector fires on the TEMPLATE's own inventory (it claims a CRG grade and a module list)" grep -Eq "$claim_re" "$repo/$tn"
 yes "the template's TEST-NEEDS is unchanged by the mint work (the snapshot equals this checkout)" cmp -s "$repo/$tn" "$T/$tn"
 stub_ok() { # DIR — an empty, child-owned stub: titled with the child's name, no claim line, not the template's text

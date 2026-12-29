@@ -5,7 +5,7 @@
 :toclevels: 3
 :sectnums:
 
-NOTE: Superseded in part (2026-10-06, rsr-template-repo#209): the `.a2ml` files named below no longer exist; their facts are clauses of the repo deed (`*_chora.deed`).
+NOTE: Superseded in part (2026-10-06, blocksmith#209): the `.a2ml` files named below no longer exist; their facts are clauses of the repo deed (`*_chora.deed`).
 
 *Measured 2026-09-15 against the live estate.* This document records what the
 template's self-identity repair passes do, what they provably did *not* do to
@@ -15,7 +15,7 @@ the measurements behind those claims are reliable and which are not.
 This file is deliberately placed in `docs/governance/` alongside
 `TEMPLATE-STANDARDS-AUDIT.adoc`, and is deliberately added to the self-name
 pass's skip list in `build/just/repo-init.just`. A document *about* the
-literal `rsr-template-repo` must not have that literal rewritten inside it
+literal `blocksmith` must not have that literal rewritten inside it
 when a child is minted, or every minted copy becomes nonsense.
 
 toc::[]
@@ -42,16 +42,16 @@ ____
 The template's own name is written as a LITERAL, not as a placeholder token,
 so the substitution loop above never touched it. Measured on a scratch mint of
 346ae56: a repo minted as `mint-check-lib` still carried
-`project := "rsr-template-repo"`, `REPO := "rsr-template-repo"`,
-`sonar.projectKey=hyperpolymath_rsr-template-repo`,
-`STATE.a2ml / ECOSYSTEM.a2ml project = "rsr-template-repo"` … i.e. it declared
+`project := "blocksmith"`, `REPO := "blocksmith"`,
+`sonar.projectKey=hyperpolymath_blocksmith`,
+`STATE.a2ml / ECOSYSTEM.a2ml project = "blocksmith"` … i.e. it declared
 that it WAS the template, and would have reported its code analysis into the
 TEMPLATE's SonarCloud project.
 ____
 
-NOTE: 2026-10-02 — rsr-template-repo#209 retired STATE/META/ECOSYSTEM/AGENTIC/CLADE.a2ml; their content is now in the repo deed (`*_chora.deed`) and `docs/status/ROADMAP.adoc`.
+NOTE: 2026-10-02 — blocksmith#209 retired STATE/META/ECOSYSTEM/AGENTIC/CLADE.a2ml; their content is now in the repo deed (`*_chora.deed`) and `docs/status/ROADMAP.adoc`.
 
-The ordinary mint path rewrites `{{OWNER}}`, `{{REPO}}` and friends. Those
+The ordinary mint path rewrites `metadatastician`, `blocksmith` and friends. Those
 tokens *are* consumed widely — 56 files in this repository, including the
 README badge block, `CITATION.cff`, `.github/CODEOWNERS`,
 `.github/settings.yml` and the three AI-assistant rule files. The problem is
@@ -64,7 +64,7 @@ Both live in `build/just/repo-init.just` and both run *only at mint time*.
 
 === Self-name pass
 
-Guarded by `if [ "$REPO" != "rsr-template-repo" ]`. Rewrites the template
+Guarded by `if [ "$REPO" != "blocksmith" ]`. Rewrites the template
 literal to the child's name across the tree, with two protections:
 
 * Paths that are *about* the template are skipped wholesale — `.git`,
@@ -105,10 +105,10 @@ land in the template's own SonarCloud project.
 [cols="2,3", options="header"]
 |===
 | Repository | `sonar.projectKey`
-| `hyperpolymath/first-post`             | `hyperpolymath_rsr-template-repo`
-| `metadatastician/first-post`           | `hyperpolymath_rsr-template-repo`
-| `metadatastician/_pathroot`            | `hyperpolymath_rsr-template-repo`
-| `metadatastician/sim-public-relations` | `hyperpolymath_rsr-template-repo`
+| `hyperpolymath/first-post`             | `hyperpolymath_blocksmith`
+| `metadatastician/first-post`           | `hyperpolymath_blocksmith`
+| `metadatastician/_pathroot`            | `hyperpolymath_blocksmith`
+| `metadatastician/sim-public-relations` | `hyperpolymath_blocksmith`
 |===
 
 NOTE: "configured to report into the template's project" is what has been
@@ -126,9 +126,9 @@ was not inspected.
 | `metadatastician/chronicles-of-slavia`  | `hyperpolymath_chronicles-of-slavia`
 | `metadatastician/harvard-dehallucinator`| `hyperpolymath_harvard-dehallucinator`
 | `metadatastician/IDApTIK`               | `hyperpolymath_IDApTIK`
-| `metadatastician/first-post`            | `hyperpolymath_rsr-template-repo`
-| `metadatastician/_pathroot`             | `hyperpolymath_rsr-template-repo`
-| `metadatastician/sim-public-relations`  | `hyperpolymath_rsr-template-repo`
+| `metadatastician/first-post`            | `hyperpolymath_blocksmith`
+| `metadatastician/_pathroot`             | `hyperpolymath_blocksmith`
+| `metadatastician/sim-public-relations`  | `hyperpolymath_blocksmith`
 |===
 
 The last three are also Class 1. The union is *eight distinct repositories*:
@@ -146,7 +146,7 @@ way it was wrong is reusable.
 
 === Failure 1 — a false zero on punctuation
 
-`gh search code --owner hyperpolymath --owner metadatastician 'REPO := "rsr-template-repo"' --filename Justfile`
+`gh search code --owner hyperpolymath --owner metadatastician 'REPO := "blocksmith"' --filename Justfile`
 returns *zero repositories*. That string had already been read directly at
 `rsr-julia-library-template-repo/Justfile:24`. GitHub code search does not do
 exact substring matching across `:=`, spaces and quotes.
@@ -156,7 +156,7 @@ appears in this document.
 
 === Failure 2 — false positives from the recipe's own comment
 
-Searching for `sonar.projectKey=hyperpolymath_rsr-template-repo` returned 18
+Searching for `sonar.projectKey=hyperpolymath_blocksmith` returned 18
 repositories. Most matched in `build/just/repo-init.just` — the mint recipe,
 which quotes that exact key *inside the comment documenting this defect*, and
 which every minted child carries. Only five matched in an actual
@@ -187,15 +187,15 @@ number.
 === `rsr-julia-library-template-repo` misreports its own name
 
 Both `Justfile:24` and `.machine_readable/contractiles/Justfile:24` declare
-`REPO := "rsr-template-repo"`, while
+`REPO := "blocksmith"`, while
 `.machine_readable/descriptiles/CLADE.a2ml:9` correctly says
 `canonical-name = "rsr-julia-library-template-repo"`. `OWNER :=` is correct in
 both files.
 
-NOTE: 2026-10-02 — in this template, rsr-template-repo#209 retired CLADE.a2ml; the canonical name now lives in the repo deed header (`:canonical-name`).
+NOTE: 2026-10-02 — in this template, blocksmith#209 retired CLADE.a2ml; the canonical name now lives in the repo deed header (`:canonical-name`).
 
 *Severity is lower than it appears.* Across every `Justfile` and `*.just` in
-that repository there are *zero* `{{OWNER}}` or `{{REPO}}` interpolations, so
+that repository there are *zero* `metadatastician` or `blocksmith` interpolations, so
 neither variable is consumed by any recipe. This is a wrong self-description
 with no runtime effect — worth fixing because a template propagates its own
 mistakes, not because anything currently misbehaves.

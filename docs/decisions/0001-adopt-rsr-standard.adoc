@@ -2,9 +2,9 @@
 // Copyright (c) Jonathan D.A. Jewell <j.d.a.jewell@open.ac.uk>
 = Architecture Decision Record: 0001-adopt-rsr-standard
 // SPDX-License-Identifier: CC-BY-SA-4.0
-// Copyright (c) {{CURRENT_YEAR}} {{AUTHOR}} ({{OWNER}}) <{{AUTHOR_EMAIL}}>
+// Copyright (c) 2026 Jonathan D.A. Jewell (metadatastician) <j.d.a.jewell@open.ac.uk>
 
-NOTE: Superseded in part (2026-10-06, rsr-template-repo#209): the `.a2ml` files named below no longer exist; their facts are clauses of the repo deed (`*_chora.deed`).
+NOTE: Superseded in part (2026-10-06, blocksmith#209): the `.a2ml` files named below no longer exist; their facts are clauses of the repo deed (`*_chora.deed`).
 
 == 1. Adopt Rhodium Standard Repository (RSR) Template
 
@@ -33,7 +33,7 @@ required manual setup and inevitably drifted from best practices over time.
 
 === Decision
 
-Adopt the Rhodium Standard Repository (RSR) template (`rsr-template-repo`) as
+Adopt the Rhodium Standard Repository (RSR) template (`blocksmith`) as
 the canonical starting point for all new repositories. Existing repositories
 will migrate incrementally as they receive active development.
 
@@ -52,13 +52,13 @@ The RSR template provides:
   CODE_OF_CONDUCT.md, LICENSE (MPL-2.0)
 - **Architecture Decision Records** in `docs/decisions/`
 
-NOTE: 2026-10-02 — rsr-template-repo#209 retired STATE/META/ECOSYSTEM/AGENTIC/CLADE.a2ml; their content is now in the repo deed (`*_chora.deed`) and `docs/status/ROADMAP.adoc`.
+NOTE: 2026-10-02 — blocksmith#209 retired STATE/META/ECOSYSTEM/AGENTIC/CLADE.a2ml; their content is now in the repo deed (`*_chora.deed`) and `docs/status/ROADMAP.adoc`.
 
 New repositories are created by cloning the template:
 
 [source,bash]
 ----
-git clone https://github.com/{{OWNER}}/rsr-template-repo new-repo-name
+git clone https://github.com/metadatastician/blocksmith new-repo-name
 cd new-repo-name
 rm -rf .git && git init
 ----

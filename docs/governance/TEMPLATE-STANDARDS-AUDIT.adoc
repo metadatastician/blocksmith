@@ -7,19 +7,19 @@ v1.0, 2026-04-07
 :toclevels: 3
 :sectnums:
 
-NOTE: Superseded in part (2026-10-06, rsr-template-repo#209): the `.a2ml` files named below no longer exist; their facts are clauses of the repo deed (`*_chora.deed`).
+NOTE: Superseded in part (2026-10-06, blocksmith#209): the `.a2ml` files named below no longer exist; their facts are clauses of the repo deed (`*_chora.deed`).
 
 == Scope And Inventory
 
 Audit scope:
 
-* Repository: `rsr-template-repo`
+* Repository: `blocksmith`
 * Focus: root authority docs/manifests, Justfile integration, session bindings
 * Recursive inventory method: `rg --files -g '!.git' | sort`
 
 Inventory snapshot at audit time:
 
-* `rsr-template-repo` total tracked files discovered: `240`
+* `blocksmith` total tracked files discovered: `240`
 * Session-local binding files discovered: `4` under `session/` plus `coordination.k9`
 
 == Claim Vs Actual
@@ -132,7 +132,7 @@ Inventory snapshot at audit time:
 * Any future full protocol text drafts should move to
   `standards/3-practice/session-management-standards/`.
 
-=== Stay In `rsr-template-repo`
+=== Stay In `blocksmith`
 
 * Local aliases, hooks, coordination wiring, and repo-local checks.
 
@@ -154,10 +154,10 @@ Current status:
 
 [source,text]
 ----
-rsr-template-repo/
+blocksmith/
   README.adoc
   AUDIT.adoc
-  rsr-template-repo_chora.deed
+  blocksmith_chora.deed
   EXPLAINME.adoc
   Justfile
   coordination.k9

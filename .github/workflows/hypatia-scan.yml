@@ -63,7 +63,7 @@ jobs:
 
       # OTP 28.5.0.8 crashes this job with SIGSEGV (exit 139 in hypatia-cli.sh
       # scan) on some scanned trees, deterministically per tree
-      # (rsr-template-repo#339: 10 of 10 runs on #338's head, 0 of 10 on
+      # (blocksmith#339: 10 of 10 runs on #338's head, 0 of 10 on
       # main's). Same VM bug as the RSR oracle (#333, #335). OTP 27.3.4.19 segfaults
       # the scanner too: the compiler's destructive-update pass miscompiles it.
       # 27.3.4.21 disables that pass (OTP-20589, CVE-2026-133560). Do not go

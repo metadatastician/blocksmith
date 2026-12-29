@@ -56,7 +56,7 @@ for f in "${files[@]}"; do
             "> # Build the project with every detected language's toolchain. Replace the delegation with a") ;;
             "> # Run every detected language's tests.") ;;
             "> # Run every detected language's linter.") ;;
-            '> (`rsr-template-repo_chora.deed`), Guix and') ;;
+            '> (`blocksmith_chora.deed`), Guix and') ;;
             '> The scaffolding is `.machine_readable/` (descriptiles, contractiles,') ;;
             '> The golden path is `just test && just quality`.') ;;
             '>   *paths* (e.g. `src/Module.idr`), never vague claims.') ;;

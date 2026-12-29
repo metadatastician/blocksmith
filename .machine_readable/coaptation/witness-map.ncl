@@ -60,15 +60,15 @@
   },
 
   # --- ADJUST: accessibility/hygiene posture (advisory; never gates) ---
-  # The ANCHOR identity block still carries {{PROJECT_NAME}}; for the template
+  # The ANCHOR identity block still carries Blocksmith; for the template
   # itself that is expected, but it is honestly a posture dip worth surfacing.
   "adjust.placeholder-drift" = {
     kind = "descriptile",
     witnesses = [{ fact = "anchor.project", op = 'not_contains, arg = "{{" }],
-    note = "deed (anchor (identity :project)) is un-substituted ({{PROJECT_NAME}}) ⇒ posture dip",
+    note = "deed (anchor (identity :project)) is un-substituted (Blocksmith) ⇒ posture dip",
   },
 
-  # --- BUST: deliberately NO descriptile witness since rsr-template-repo#209. ---
+  # --- BUST: deliberately NO descriptile witness since blocksmith#209. ---
   # The bust entries used to read STATE.a2ml open-failures / last-result. Those
   # were hand-written values ("0", "unknown") that no maintenance run ever
   # updated, and the deed has no such field, so there is no descriptive evidence

@@ -22,9 +22,9 @@ import? "build/contractile.just"
 mod provision 'build/just/provision.just'
 
 # Project metadata — customize these
-project := "rsr-template-repo"
-OWNER := "hyperpolymath"
-REPO := "rsr-template-repo"
+project := "blocksmith"
+OWNER := "metadatastician"
+REPO := "blocksmith"
 version := "0.1.0"
 tier := "infrastructure"  # 1 | 2 | infrastructure
 
@@ -58,8 +58,8 @@ info:
     @d=$(bash scripts/deed-field.sh --find . 2>/dev/null) && bash scripts/deed-field.sh "$d" status phase | xargs -I{} echo "Phase: {}" || true
 
 # Upgrade a minted repo to a newer template commit (three-way; DRY RUN unless --apply).
-#   just upgrade --template ../rsr-template-repo            # plan only, writes nothing
-#   just upgrade --template ../rsr-template-repo --apply    # branch + one commit, never pushed
+#   just upgrade --template ../blocksmith            # plan only, writes nothing
+#   just upgrade --template ../blocksmith --apply    # branch + one commit, never pushed
 #   just upgrade --rollback
 # See docs/proposals/template-upgrade.adoc. Needs the template's FULL history.
 upgrade *ARGS:
@@ -481,7 +481,7 @@ import? "build/just/validate.just"
 # ═══════════════════════════════════════════════════════════════════════════════
 
 # Repo state lives in the repo deed's (status …) and (maturity …) clauses
-# (rsr-template-repo#209); the journal is docs/status/ROADMAP.adoc. There is
+# (blocksmith#209); the journal is docs/status/ROADMAP.adoc. There is
 # no last-updated stamp to touch: git log is the record of when it changed.
 
 # Show the lifecycle phase and maturity from the repo deed
@@ -647,7 +647,7 @@ opsm: provision::opsm
 
 # Guided tour of key features
 tour:
-    @echo "=== rsr-template-repo Tour ==="
+    @echo "=== blocksmith Tour ==="
     @echo ""
     @echo "1. Project structure:"
     @ls -la
@@ -662,12 +662,12 @@ tour:
 
 # Open feedback channel with diagnostic context
 help-me:
-    @echo "=== rsr-template-repo Help ==="
+    @echo "=== blocksmith Help ==="
     @echo "Platform: $(uname -s) $(uname -m)"
     @echo "Shell: $SHELL"
     @echo ""
     @echo "To report an issue:"
-    @echo "  https://github.com/hyperpolymath/rsr-template-repo/issues/new"
+    @echo "  https://github.com/metadatastician/blocksmith/issues/new"
     @echo ""
     @echo "Include the output of 'just doctor' in your report."
 

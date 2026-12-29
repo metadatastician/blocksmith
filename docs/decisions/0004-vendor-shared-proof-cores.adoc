@@ -74,7 +74,7 @@ acceptance.
   (TOML, which the estate format route preserves), records the source repo,
   source commit and the sha256 of every canon-owned file. It is written only by
   a tool (`just coapt-realign`), never by hand, like `actions.lock`.
-. *Header.* Each canon-owned file carries a "Vendored from rsr-template-repo
+. *Header.* Each canon-owned file carries a "Vendored from blocksmith
   by `just coapt-realign`; DO NOT hand-edit" header, matching
   `provision-lib.sh`.
 . *Source manifest.* This template publishes, at every commit, a
@@ -89,7 +89,7 @@ acceptance.
    in a canon-owned path.
 ** *Source layer (needs network; required in CI).* Fetches
    `vendor-manifest.toml` at the pinned source commit from
-   `hyperpolymath/rsr-template-repo` only. That repository is fixed in the
+   `metadatastician/blocksmith` only. That repository is fixed in the
    gate's code, never read from `vendor.lock`. The gate fails if `vendor.lock`
    names any other source repository, so pointing the lock at a fork with a
    matching manifest cannot pass. It also fails unless `vendor.lock` matches
@@ -186,7 +186,7 @@ practice.
 *** a missing file fails;
 *** a file and its `vendor.lock` entry edited together fails (source layer);
 *** a `vendor.lock` naming a source repository other than
-    `hyperpolymath/rsr-template-repo` (for example, a fork with a matching
+    `metadatastician/blocksmith` (for example, a fork with a matching
     manifest) fails (source layer);
 *** a canon-owned file and its lock entry removed together fails (source
     layer).

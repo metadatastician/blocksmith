@@ -8,7 +8,7 @@
 # (<repo>_chora.deed: identity, clade, lineage, status, maturity, ecosystem,
 # agentic, and the golden path in its (anchor) clause) into a single
 # deterministic JSON document on stdout. Every deed read goes through
-# scripts/deed-field.sh; there are no .a2ml inputs (rsr-template-repo#209).
+# scripts/deed-field.sh; there are no .a2ml inputs (blocksmith#209).
 #
 # Besides the deed's fields it reports two facts about the tree, so the pack
 # states them instead of asserting them: which of the clauses the pack names
