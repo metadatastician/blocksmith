@@ -25,6 +25,16 @@
 #      metadatastician/standards@46ee183 recorded as ref: 46ee183... . The
 #      action case stays refused (Protoctist.jl#18; metadatastician/lintel#15);
 #   6. the lockfile version is the supported v0.0.3 format;
+#   8. every dependencies: record is intact: exactly one record per raw key,
+#      commit: is the canonical sha1-<40hex> (or sha256-<64hex>) form and,
+#      when the key itself is a full SHA, names that same commit, and
+#      owner_id:/repo_id: are positive integers. This is the record-integrity
+#      half of the standalone actions.lock validator, ported here because
+#      Python is banned in this repository and this script is the gate that
+#      already runs (lock-sync-gate.yml, no `uses:` of its own). Sorted keys,
+#      unreferenced records and one action at several SHAs are NOT clause 8:
+#      a generated lock has all three legitimately (nested copies), so they
+#      stay report-only below, never fatal.
 #   7. a gate caller with a comment line containing `DE-ONBOARDED from actions.lock`
 #      (the marker the suite's caller templates ship) has an EMPTY entry:
 #      its own job-level reusable call needs no lock entry (clause 1 is
@@ -290,7 +300,8 @@ FILENAME == lockfile {
       sub(/^    \047/, "", depkey)
       sub(/\047:.*$/, "", depkey)
       haverec[ck(depkey)] = 1; disp[ck(depkey)] = depkey
-      rawrec[depkey] = 1
+      rawrec[depkey]++
+      deporder[++ndeporder] = depkey
       next
     }
     # "        ref: '...'" -- the record needs a real branch/tag name, even
@@ -327,6 +338,16 @@ FILENAME == lockfile {
       } else if (!fullsha(keyref) && rval != keyref) {
         mismatchref[depkey] = rval
       }
+      next
+    }
+    # "        commit: 'sha1-<40hex>'" / owner_id / repo_id -- clause 8.
+    if ($0 ~ /^        (commit|owner_id|repo_id):/ && depkey != "") {
+      fld = $0; sub(/^        /, "", fld); sub(/:.*$/, "", fld)
+      fval = $0; sub(/[[:space:]]+#.*$/, "", fval)
+      sub(/^        [a-z_]+:[[:space:]]*/, "", fval); sub(/[[:space:]]*$/, "", fval)
+      if (fld == "commit") commitof[depkey] = fval
+      else if (fld == "owner_id") ownerof[depkey] = fval
+      else repoof[depkey] = fval
       next
     }
     # "            - 'owner/repo@ref'"  -- a nested uses: of that record
@@ -447,6 +468,11 @@ FNR == 1 { wf = FILENAME; stepind = -1; blkind = -1; datablk = -1 }
     gsub(/[[:space:]]+$/, "", raw)
     if (raw ~ /^\$\//) { dollar[wf] = dollar[wf] " " raw; next }   # known corruption
     n = norm(raw)
+    # An external uses: with no @ref, or no owner/repo, can never be locked:
+    # norm() returns "" and clauses 1-7 would pass it vacuously. Local
+    # (./ ../), docker:// and expression values are not external pins.
+    if (n == "" && raw !~ /^(\.\/|\.\.\/|docker:\/\/|\$\{\{)/)
+      baduses[wf] = baduses[wf] " " raw
     if (n != "") { uses[wf, ck(n)] = 1; useslist[wf] = useslist[wf] " " n }
     # Clause 5's exception needs to know HOW a ref is used: as the target of a
     # job-level reusable-workflow call, or as an action.
@@ -470,6 +496,10 @@ END {
 
     if (dollar[wf] != "") {
       printf "FAIL %s\n     invalid local-action rewrite (uses: $/...):%s\n", key, dollar[wf]
+      bad = 1
+    }
+    if (baduses[wf] != "") {
+      printf "FAIL %s\n     unpinned or malformed external uses: (no owner/repo@ref to lock):%s\n", key, baduses[wf]
       bad = 1
     }
 
@@ -651,6 +681,36 @@ END {
     bad = 1
   }
 
+  # --- clause 8: RECORD INTEGRITY. One record per raw key; commit: canonical
+  #     sha1-<40hex>/sha256-<64hex> and equal to a full-SHA key; ids positive.
+  #     A hand-edit or a Dependabot-style bump that rewrites the YAML ref but
+  #     leaves a stale/malformed record is caught here, not at startup. ---
+  nrec = 0; reclist = ""
+  for (d in rawrec) {
+    if (rawrec[d] > 1) { nrec++; reclist = reclist sprintf("\n       %s (recorded %d times)", d, rawrec[d]) }
+    cv = commitof[d]
+    okc = (cv ~ /^\047sha1-[0-9a-f]+\047$/ && length(cv) == 47) || (cv ~ /^\047sha256-[0-9a-f]+\047$/ && length(cv) == 73)
+    keyref = substr(d, index(d, "@") + 1)
+    if (okc && fullsha(keyref)) {
+      wantc = "\047" (length(keyref) == 40 ? "sha1-" : "sha256-") tolower(keyref) "\047"
+      if (cv != wantc) okc = 0
+    }
+    if (!okc) { nrec++; reclist = reclist sprintf("\n       %s (commit: %s)", d, (cv == "" ? "<missing>" : cv)) }
+    if (ownerof[d] !~ /^[0-9]+$/ || ownerof[d] + 0 <= 0) { nrec++; reclist = reclist sprintf("\n       %s (owner_id: %s)", d, (ownerof[d] == "" ? "<missing>" : ownerof[d])) }
+    if (repoof[d] !~ /^[0-9]+$/ || repoof[d] + 0 <= 0) { nrec++; reclist = reclist sprintf("\n       %s (repo_id: %s)", d, (repoof[d] == "" ? "<missing>" : repoof[d])) }
+  }
+  if (nrec > 0) {
+    printf "FAIL actions.lock: RECORD INTEGRITY\n"
+    printf "     %d dependencies: record defect(s); commit: must be sha1-<40hex>\n", nrec
+    printf "     (sha256-<64hex> for a 64-hex key), equal to a full-SHA key, with\n"
+    printf "     positive owner_id:/repo_id: and one record per key:%s\n", reclist
+    bad = 1
+  }
+  # Sorted keys are a determinism property of the generator, not a GitHub
+  # requirement, and hand-added leaf records are instructed above: report only.
+  nunsorted = 0
+  for (i = 2; i <= ndeporder; i++) if (deporder[i] < deporder[i - 1]) nunsorted++
+
   # --- a dependencies: record nothing names is dead weight, not fatal: report only ---
   nunref = 0
   for (d in haverec) if (!(d in want)) nunref++
@@ -683,6 +743,9 @@ END {
     print "  5. Every dependency ref: must be a string naming a short branch or tag and"
     print "     match the key ref unless the key is a full SHA. Preserve the immutable"
     print "     commit: pin; do not replace ref: with that SHA, a placeholder or a refs/ name."
+    print "  6. Every dependencies: record needs commit: 'sha1-<40hex>' naming the"
+    print "     resolved commit (equal to the key when the key is a full SHA),"
+    print "     positive owner_id:/repo_id:, and exactly one record per key."
     exit 1
   }
   printf "actions.lock is in sync and transitively closed:\n"
@@ -691,6 +754,9 @@ END {
   printf "  * every ref named in the lockfile resolves to a dependencies: record (0 dangling edges)\n"
   printf "  * every workflow file has a lockfile key (zero-uses: workflows included)\n"
   printf "  * dependency ref: metadata uses string-valued short names, matches mutable keys, and has no placeholders or SHAs (a job-level reusable target may name its own SHA)\n"
+  printf "  * every dependencies: record is intact (canonical sha1-/sha256- commit, positive owner_id/repo_id, one record per key)\n"
+  if (nunsorted > 0)
+    printf "  note: dependencies: keys are not in sorted order (%d descent(s)) - regeneration was not deterministic, but this is not fatal.\n", nunsorted
   if (nunref > 0)
     printf "  note: %d dependencies: record(s) are unreferenced - harmless, but prunable.\n", nunref
 }

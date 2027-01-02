@@ -747,4 +747,57 @@ got=0; (cd "$work/vend" && BASH_ENV=/dev/null PATH="$work/bin" bash scripts/chec
 if grep -qF "\`just lock-sync-fix\`" "$work/out" && grep -qF 'scripts/lock-sync-fix.sh' "$work/out"; then :; else fail 'F8 silence: with helper and recipe the guidance names both'; fi
 echo 'PASS: F8 silence: helper and recipe present, both named'
 
+
+# ---------------------------------------------------------------------------
+# Clause 8 (record integrity) + unpinned external uses:, ported from the
+# standalone actions.lock validator. Firing and silence fixtures for each.
+# ---------------------------------------------------------------------------
+fresh
+sed -i "s/commit: 'sha1-1111111111111111111111111111111111111111'/commit: '1111111111111111111111111111111111111111'/" "$work/current/actions.lock"
+expect 1 'RECORD INTEGRITY' 'clause 8: commit without the sha1- prefix is refused'
+fresh
+sed -i "s/commit: 'sha1-1111/commit: 'sha1-2222/" "$work/current/actions.lock"
+expect 0 'OK' 'clause 8 silence: a tag key may resolve to any canonical sha1- commit'
+fresh
+sha_key
+sed -i "s/commit: 'sha1-1111/commit: 'sha1-2222/" "$work/current/actions.lock"
+expect 1 'RECORD INTEGRITY' 'clause 8: a full-SHA key whose commit names another SHA is refused (bump drift)'
+fresh
+sed -i '/^        commit:/d' "$work/current/actions.lock"
+expect 1 'RECORD INTEGRITY' 'clause 8: a record with no commit is refused'
+fresh
+sed -i 's/owner_id: 1/owner_id: 0/' "$work/current/actions.lock"
+expect 1 'RECORD INTEGRITY' 'clause 8: owner_id 0 is refused'
+fresh
+sed -i '/^        repo_id:/d' "$work/current/actions.lock"
+expect 1 'RECORD INTEGRITY' 'clause 8: a record with no repo_id is refused'
+fresh
+cat >> "$work/current/actions.lock" <<'LOCK'
+    'owner/repo@v1':
+        ref: 'v1'
+        commit: 'sha1-1111111111111111111111111111111111111111'
+        owner_id: 1
+        repo_id: 2
+LOCK
+expect 1 'recorded 2 times' 'clause 8: a duplicated dependency record is refused'
+fresh
+cat >> "$work/current/actions.lock" <<'LOCK'
+    'aaa/first@v9':
+        ref: 'v9'
+        commit: 'sha1-9999999999999999999999999999999999999999'
+        owner_id: 9
+        repo_id: 9
+LOCK
+expect 0 'OK' 'clause 8 silence: unsorted keys are report-only, not fatal'
+grep -qF 'not in sorted order' "$work/out" || fail 'clause 8: unsorted keys must still be reported'
+echo 'PASS: clause 8 unsorted keys are reported'
+fresh
+printf 'name: T\non: push\njobs:\n  j:\n    runs-on: ubuntu-24.04\n    steps:\n      - uses: actions/checkout\n' > "$work/current/ci.yml"
+printf "version: 'v0.0.3'\nworkflows:\n    '.github/workflows/ci.yml': []\ndependencies:\n" > "$work/current/actions.lock"
+expect 1 'unpinned or malformed external uses' 'an external uses: with no @ref fails instead of passing vacuously'
+fresh
+printf 'name: T\non: push\njobs:\n  j:\n    runs-on: ubuntu-24.04\n    steps:\n      - uses: ./local-action\n      - uses: docker://alpine:3.20\n' > "$work/current/ci.yml"
+printf "version: 'v0.0.3'\nworkflows:\n    '.github/workflows/ci.yml': []\ndependencies:\n" > "$work/current/actions.lock"
+expect 0 'OK' 'silence: local and docker:// uses: are not external pins'
+
 if [[ "$census_fails" -gt 0 ]]; then echo "CENSUS: $census_fails fixture(s) failed against $checker" >&2; exit 1; fi
